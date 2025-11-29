@@ -4,17 +4,20 @@ import com.plexpt.chatgpt.ChatGPT;
 import com.plexpt.chatgpt.entity.chat.ChatCompletion;
 import com.plexpt.chatgpt.entity.chat.ChatCompletionResponse;
 import com.plexpt.chatgpt.entity.chat.Message;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+@Service
 public class ChatGPTService {
     private ChatGPT chatGPT;
 
     private List<Message> messageHistory = new ArrayList<>(); //История переписки с ChatGPT - нужна для диалогов
 
-    public ChatGPTService(String token) {
+    public ChatGPTService(@Value("${openai.token}") String token) {
         this.chatGPT = ChatGPT.builder()
                 .apiKey(token)
                 .apiHost("https://openai.javarush.com/")
