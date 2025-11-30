@@ -1,6 +1,7 @@
 package com.telegram.botTinder.app;
 
 import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.TelegramBotsApi;
@@ -15,6 +16,9 @@ public class TinderBotApp extends MultiSessionTelegramBot {
         super(name, token);
     }
 
+    @Autowired
+    private ChatGPTService chatGPT;
+
     @Override
     public void onUpdateEventReceived(Update update) {
         String message = getMessageText();
@@ -24,6 +28,10 @@ public class TinderBotApp extends MultiSessionTelegramBot {
             String text = loadMessage("main");
             sendTextMessage(text);
             return;
+        }
+
+        if (message.equals("/gpt")){
+
         }
     }
 
